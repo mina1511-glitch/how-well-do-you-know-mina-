@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Well Do You Know Mina?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    color: #333;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    text-align: center;
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 40px;
+  }
+
+  .question {
+    margin-bottom: 20px;
+  }
+
+  button {
+    border: none;
+    padding: 10px 20px;
+    margin-right: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+  }
+
+  button:nth-child(1) { background-color: #ff6f61; color: white; }
+  button:nth-child(2) { background-color: #6bc1ff; color: white; }
+  button:nth-child(3) { background-color: #ffd56b; color: black; }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #result {
+    font-size: 24px;
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<h1>How Well Do You Know Mina?</h1>
+
+<div id="quiz">
+  <div class="question" id="q1">
+    <p>1. What is Mina's favorite color?</p>
+    <button onclick="answer(1, true)">Green</button>
+    <button onclick="answer(1, false)">Blue</button>
+    <button onclick="answer(1, false)">Red</button>
+  </div>
+  <div class="question" id="q2" style="display:none">
+    <p>2. Where is Mina from?</p>
+    <button onclick="answer(2, true)">Isparta</button>
+    <button onclick="answer(2, false)">Ankara</button>
+    <button onclick="answer(2, false)">Istanbul</button>
+  </div>
+  <div class="question" id="q3" style="display:none">
+    <p>3. What is Mina majoring in?</p>
+    <button onclick="answer(3, true)">International Studies</button>
+    <button onclick="answer(3, false)">International Relations</button>
+    <button onclick="answer(3, false)">Business</button>
+  </div>
+  <div class="question" id="q4" style="display:none">
+    <p>4. What is Mina's bra size?</p>
+    <button onclick="answer(4, false)">70B</button>
+    <button onclick="answer(4, true)">75D</button>
+    <button onclick="answer(4, false)">80C</button>
+  </div>
+</div>
+
+<div id="result"></div>
+
+<script>
+let score = 0;
+let currentQuestion = 1;
+
+function answer(qNumber, isCorrect) {
+  if (isCorrect) {
+    score++;
+  }
+  document.getElementById("q" + qNumber).style.display = "none";
+  currentQuestion++;
+  if (currentQuestion <= 4) {
+    document.getElementById("q" + currentQuestion).style.display = "block";
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  let resultDiv = document.getElementById("result");
+  if (score === 4) {
+    resultDiv.innerHTML = `
+      Congratulations!<br/>
+      <img src="https://img.icons8.com/emoji/96/000000/ice-cream-emoji.png" alt="Ice Cream" style="width:80px; vertical-align:middle;"/>
+      You won a chocolate ice cream!
+      <img src="https://img.icons8.com/emoji/96/000000/ice-cream-emoji.png" alt="Ice Cream" style="width:80px; vertical-align:middle;"/>
+    `;
+  } else if (score <= 2) {
+    resultDiv.innerHTML = `
+      Sorry... You lost the game!<br/>
+      <img src="https://img.icons8.com/ios-filled/100/000000/middle-finger.png" alt="Middle Finger" style="width:80px; vertical-align:middle;"/>
+    `;
+  } else {
+    resultDiv.innerHTML = `Good job! You got ${score} correct answers!`;
+  }
+}
+</script>
+
+</body>
+</html>
